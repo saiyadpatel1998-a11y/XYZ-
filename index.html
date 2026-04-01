@@ -8,41 +8,37 @@ body {
   background: black;
   color: lime;
   font-family: monospace;
-  overflow: hidden;
   text-align: center;
 }
 .glitch {
   color: red;
-  font-size: 32px;
+  font-size: 30px;
   animation: glitch 0.3s infinite;
 }
 @keyframes glitch {
-  0% { text-shadow: 2px 2px red; }
-  50% { text-shadow: -2px -2px blue; }
-  100% { text-shadow: 2px -2px red; }
+  50% { opacity: 0; }
 }
 </style>
 </head>
 
-<body onclick="start()">
+<body>
 
-<h2>Click to start secure system test...</h2>
+<h2 id="startText">Initializing system...</h2>
 
 <audio id="beep" src="https://www.soundjay.com/button/beep-07.wav"></audio>
 
 <script>
 
-// 🔥 ULTRA VIBRATION
 function vibrateCrazy() {
   if (navigator.vibrate) {
-    navigator.vibrate([200,100,300,100,500,200,300,100,600]);
+    navigator.vibrate([200,100,300,100,500]);
   }
 }
 
-function start() {
-  document.documentElement.requestFullscreen();
-  vibrateCrazy();
+// 🔥 AUTO START (no click needed)
+setTimeout(start, 1500);
 
+function start() {
   document.body.innerHTML = "<div id='terminal'></div>";
   let term = document.getElementById("terminal");
 
@@ -76,34 +72,29 @@ function start() {
 }
 
 function glitch() {
-  vibrateCrazy();
-
   document.body.innerHTML = `
     <h1 class="glitch">⚠️ SYSTEM BREACH ⚠️</h1>
-    <p>Unauthorized transaction detected...</p>
   `;
+  vibrateCrazy();
 
   setTimeout(payment, 2000);
 }
 
 function payment() {
-  vibrateCrazy();
-
   document.body.innerHTML = `
     <h1 style="color:red;">₹9,999 Debited!</h1>
     <p>Processing SecurePay...</p>
-    <p>Ref ID: TXN847392</p>
   `;
+  vibrateCrazy();
 
-  setTimeout(countdown, 2500);
+  setTimeout(countdown, 2000);
 }
 
 function countdown() {
   let count = 5;
-  vibrateCrazy();
 
   document.body.innerHTML = `
-    <h1>⚠️ Sending Data...</h1>
+    <h1>Sending Data...</h1>
     <h2 id="count">${count}</h2>
   `;
 
