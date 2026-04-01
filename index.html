@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>System Security</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: lime;
+  font-family: monospace;
+  overflow: hidden;
+  text-align: center;
+}
+.glitch {
+  color: red;
+  font-size: 32px;
+  animation: glitch 0.3s infinite;
+}
+@keyframes glitch {
+  0% { text-shadow: 2px 2px red; }
+  50% { text-shadow: -2px -2px blue; }
+  100% { text-shadow: 2px -2px red; }
+}
+</style>
+</head>
+
+<body onclick="start()">
+
+<h2>Click to start secure system test...</h2>
+
+<audio id="beep" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+
+<script>
+
+// 🔥 ULTRA VIBRATION
+function vibrateCrazy() {
+  if (navigator.vibrate) {
+    navigator.vibrate([200,100,300,100,500,200,300,100,600]);
+  }
+}
+
+function start() {
+  document.documentElement.requestFullscreen();
+  vibrateCrazy();
+
+  document.body.innerHTML = "<div id='terminal'></div>";
+  let term = document.getElementById("terminal");
+
+  let lines = [
+    "Initializing system...",
+    "Bypassing firewall...",
+    "Accessing camera...",
+    "Reading messages...",
+    "Tracking location..."
+  ];
+
+  let i = 0;
+
+  function typeLine() {
+    if (i < lines.length) {
+      let p = document.createElement("p");
+      p.innerText = lines[i];
+      term.appendChild(p);
+
+      document.getElementById("beep").play();
+      vibrateCrazy();
+
+      i++;
+      setTimeout(typeLine, 700);
+    } else {
+      glitch();
+    }
+  }
+
+  typeLine();
+}
+
+function glitch() {
+  vibrateCrazy();
+
+  document.body.innerHTML = `
+    <h1 class="glitch">⚠️ SYSTEM BREACH ⚠️</h1>
+    <p>Unauthorized transaction detected...</p>
+  `;
+
+  setTimeout(payment, 2000);
+}
+
+function payment() {
+  vibrateCrazy();
+
+  document.body.innerHTML = `
+    <h1 style="color:red;">₹9,999 Debited!</h1>
+    <p>Processing SecurePay...</p>
+    <p>Ref ID: TXN847392</p>
+  `;
+
+  setTimeout(countdown, 2500);
+}
+
+function countdown() {
+  let count = 5;
+  vibrateCrazy();
+
+  document.body.innerHTML = `
+    <h1>⚠️ Sending Data...</h1>
+    <h2 id="count">${count}</h2>
+  `;
+
+  let c = setInterval(() => {
+    count--;
+    document.getElementById("count").innerText = count;
+    vibrateCrazy();
+
+    if (count <= 0) {
+      clearInterval(c);
+      reveal();
+    }
+  }, 1000);
+}
+
+function reveal() {
+  document.body.innerHTML = `
+    <h1>😂 APRIL FOOL 😂</h1>
+    <h2>Prank by Saiyad 😎🔥</h2>
+  `;
+}
+
+</script>
+
+</body>
+</html>
